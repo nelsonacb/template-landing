@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Gallery from "../components/Gallery.astro";
+import Contact from "../components/Contact.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { site } from "../config/site";
+import { whatsappUrl } from "../lib/whatsapp";
+import { buildLocalBusinessJsonLd } from "../lib/seo";
+
+const waUrl = whatsappUrl(site.whatsapp, site.whatsappMessage);
+---
+<BaseLayout
+  title={`${site.name} | ${site.tagline}`}
+  description={site.description}
+  lang={site.lang}
+  jsonLd={buildLocalBusinessJsonLd(site)}
+>
+  <Hero site={site} waUrl={waUrl} />
+  <main>
+    <section class="mx-auto max-w-5xl px-5 pt-16">
+      <p class="max-w-2xl text-xl leading-relaxed">{site.about}</p>
+    </section>
+    <Services services={site.services} currency={site.currency} />
+    <Gallery images={site.gallery} />
+    <Contact site={site} waUrl={waUrl} />
+  </main>
+  <footer class="mx-auto max-w-5xl px-5 py-8 text-sm text-muted">
+    <a class="underline" href={site.credit.url}>{site.credit.text}</a>
+  </footer>
+  <WhatsAppButton href={waUrl} />
+</BaseLayout>

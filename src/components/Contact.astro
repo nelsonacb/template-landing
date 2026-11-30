@@ -1,0 +1,30 @@
+---
+import type { SiteConfig } from "../types/site";
+
+interface Props {
+  site: SiteConfig;
+  waUrl: string;
+}
+const { site, waUrl } = Astro.props;
+---
+<section id="contacto" class="bg-ink text-white">
+  <div class="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:grid-cols-2">
+    <div>
+      <h2 class="font-serif text-3xl font-bold">Horario</h2>
+      <dl class="mt-6 space-y-3">
+        {site.schedule.map((s) => (
+          <div class="flex justify-between gap-4 border-b border-white/15 pb-3">
+            <dt>{s.days}</dt>
+            <dd class="text-white/80">{s.hours}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div>
+      <h2 class="font-serif text-3xl font-bold">Cómo llegar</h2>
+      <p class="mt-6 text-white/90">{site.address}</p>
+      <p class="mt-2"><a class="underline" href={site.mapUrl}>Abrir en el mapa</a></p>
+      <a href={waUrl} class="mt-8 inline-block rounded-md bg-accent px-6 py-3 font-semibold text-ink hover:brightness-95">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
