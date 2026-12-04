@@ -1,11 +1,11 @@
 import type { SiteConfig } from "../types/site";
-import hero from "../assets/hero.jpg";
-import g1 from "../assets/g1.jpg";
-import g2 from "../assets/g2.jpg";
-import g3 from "../assets/g3.jpg";
+import hero from "../assets/images/portada/hero.jpg";
+import g1 from "../assets/images/galeria/g1.jpg";
+import g2 from "../assets/images/galeria/g2.jpg";
+import g3 from "../assets/images/galeria/g3.jpg";
 
-/** Único archivo que se edita para cada cliente. */
-export const site = {
+/** Contenido de respaldo: se usa si falta algo en el panel (Keystatic). */
+export const defaults = {
   lang: "es",
   name: "Salón Marea",
   tagline: "Cortes, color y tratamientos en el corazón del Vedado.",
@@ -22,14 +22,8 @@ export const site = {
     { days: "Domingo", hours: "Cerrado" },
   ],
   hero: { image: hero, alt: "Interior del salón", cta: "Reservar por WhatsApp" },
-  about:
-    "Llevamos diez años atendiendo con cita previa. Trabajamos con productos de calidad y tiempo suficiente para cada clienta.",
-  services: [
-    { name: "Corte", description: "Lavado, corte y secado.", price: 1500 },
-    { name: "Tinte completo", description: "Incluye tratamiento posterior.", price: 4500 },
-    { name: "Manicura", description: "Con esmalte tradicional o semipermanente.", price: 1800 },
-    { name: "Peinado para eventos", price: 3000 },
-  ],
+  about: "Llevamos diez años atendiendo con cita previa.",
+  services: [{ name: "Corte", description: "Lavado, corte y secado.", price: 1500 }],
   gallery: [
     { src: g1, alt: "Corte de cabello" },
     { src: g2, alt: "Color y mechas" },

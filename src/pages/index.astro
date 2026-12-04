@@ -5,10 +5,11 @@ import Services from "../components/Services.astro";
 import Gallery from "../components/Gallery.astro";
 import Contact from "../components/Contact.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
-import { site } from "../config/site";
+import { loadSite } from "../lib/content";
 import { whatsappUrl } from "../lib/whatsapp";
 import { buildLocalBusinessJsonLd } from "../lib/seo";
 
+const site = await loadSite();
 const waUrl = whatsappUrl(site.whatsapp, site.whatsappMessage);
 ---
 <BaseLayout

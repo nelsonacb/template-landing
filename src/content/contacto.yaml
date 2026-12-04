@@ -1,0 +1,7 @@
+address: Calle 23 e/ J y K, Vedado, La Habana
+mapUrl: https://maps.google.com/?q=Vedado+La+Habana
+schedule:
+  - days: Lunes a sábado
+    hours: 9:00 am a 6:00 pm
+  - days: Domingo
+    hours: Cerrado

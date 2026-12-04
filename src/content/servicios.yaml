@@ -1,0 +1,13 @@
+items:
+  - name: Corte
+    description: Lavado, corte y secado.
+    price: 1500
+  - name: Tinte completo
+    description: Incluye tratamiento posterior.
+    price: 4500
+  - name: Manicura
+    description: Con esmalte tradicional o semipermanente.
+    price: 1800
+  - name: Peinado para eventos
+    description: ''
+    price: 3000
